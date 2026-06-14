@@ -10,8 +10,8 @@ without any warranty.
 <component type="addon">
   <id>octave-mysql</id>
   <extends>www.octave.org-octave.desktop</extends>
-  <name>SQLITE Toolkit</name>
-  <summary>Octave SQLITE Toolkit</summary>
+  <name>MYSQL Toolkit</name>
+  <summary>Octave MYSQL Toolkit</summary>
   <description>
     <p>Toolkit for providing MYSQL database access to GNU Octave</p>
   </description>
