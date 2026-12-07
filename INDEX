@@ -15,4 +15,4 @@ Database Operations
   connection.rollback
   connection.sqlupdate
 Support Functions
-  rowfilter
+  rowfilter = rowfilter is now part of datatypes
