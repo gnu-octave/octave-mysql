@@ -329,7 +329,8 @@ octave_mysql::run (const std::string &query, octave_value &v)
       for (unsigned int c =0; c < cols; c++)
         {
           coldata[c].resize(dim_vector(row, 1));
-          om.assign(fields[c].name, octave_value(coldata[c]));
+          //om.assign(fields[c].name, octave_value(coldata[c]));
+          om.setfield(fields[c].name, coldata[c]);
         }
 
       mysql_free_result(res);
