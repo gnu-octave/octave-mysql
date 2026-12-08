@@ -1445,22 +1445,22 @@ endclassdef
 %!xtest
 %! # test sqlupdate
 %! tbl = db.select("SELECT * FROM TestTable WHERE Id=1");
-%! assert(tbl(1).Name, "Name1");
+%! assert(tbl(1,:).Name, "Name1");
 %! rf = mysqldb.rowfilter("Id");
 %! rf = (rf.Id == 1);
 %! data = struct("Name", {'Name11'});
 %! db.sqlupdate("TestTable", data, rf);
 %! tbl = db.select("SELECT * FROM TestTable WHERE Id=1");
-%! assert(tbl(1).Name, "Name11");
+%! assert(tbl(1,:).Name, "Name11");
 
 %!xtest
 %! # test update
 %! tbl = db.select("SELECT * FROM TestTable WHERE Id=2");
-%! assert(tbl(1).Name, "Name2");
+%! assert(tbl(1,:).Name, "Name2");
 %! data = struct("Name", {'Name22'});
 %! db.update("TestTable", {"Name"}, data, "WHERE Id=2");
 %! tbl = db.select("SELECT * FROM TestTable WHERE Id=2");
-%! assert(tbl(1).Name, "Name22");
+%! assert(tbl(1,:).Name, "Name22");
 
 %!xtest
 %! # test inner join
