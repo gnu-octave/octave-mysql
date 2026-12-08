@@ -305,7 +305,7 @@ doc/$(packageprefix)$(package).html: doc/$(packageprefix)$(package).texi doc/fun
 	cd doc && SOURCE_DATE_EPOCH=$(REPO_TIMESTAMP) $(MAKEINFO) --html --css-ref=octave.css  $(MAKEINFO_HTML_OPTIONS) -o - $(packageprefix)$(package).texi | $(MAKEINFO_HTML_FILTER) > $(packageprefix)$(package).html
 
 doc/functions.texi: $(release_dir_dep)
-	cd doc && ./mkfuncdocs.py --src-dir=../inst/ --src-dir=../inst/+mysqldb/ ../INDEX | $(SED) 's/@seealso/@xseealso/g' > functions.texi
+	cd doc && ./mkfuncdocs.py --src-dir=../inst/  ../INDEX | $(SED) 's/@seealso/@xseealso/g' > functions.texi
 
 doc/$(packageprefix)$(package).qhc: doc/$(packageprefix)$(package).html
 	# try also create qch file if can

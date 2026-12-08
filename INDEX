@@ -1,18 +1,18 @@
 octave-mysql >> Octave MySQL Toolkit
 MYSQL connection
   mysql
-  connection.isopen
-  connection.close
-  connection.sqlfind
+  mysqldb.connection.isopen
+  mysqldb.connection.close
+  mysqldb.connection.sqlfind
 Importing Data
-  connection.fetch
-  connection.sqlread
+  mysqldb.connection.fetch
+  mysqldb.connection.sqlread
 Exporting Data
-  connection.sqlwrite
+  mysqldb.connection.sqlwrite
 Database Operations
-  connection.commit
-  connection.execute
-  connection.rollback
-  connection.sqlupdate
+  mysqldb.connection.commit
+  mysqldb.connection.execute
+  mysqldb.connection.rollback
+  mysqldb.connection.sqlupdate
 Support Functions
   rowfilter = rowfilter is now part of datatypes
