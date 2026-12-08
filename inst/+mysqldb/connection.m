@@ -761,7 +761,7 @@ classdef connection < handle
           if !isa(v, "rowfilter") && !isa(v, "dbrowfilter") && !isa(v, "mysqldb.rowfilter")
             error ("Expected RowFilter to be a rowfilter class");
           endif
-          rowfilter = v;
+          rowfilter = __myrowfilter_to_str__(v);
         else
           error ("Unknown property name '%s'", n);
         endif
@@ -1396,17 +1396,17 @@ endclassdef
 %! assert([numel(fieldnames(tbl)), size(tbl,1)], [2 3]);
 %! tbl = db.sqlread("TestTable", "MaxRows", 1, "DataReturnFormat", "structure");
 %! assert([numel(fieldnames(tbl)), size(tbl,1)], [2 1]);
-%! filter = mysqldb.rowfilter("Id") > 1;
+%! filter = mysqldb.rowfilter("Id").Id > 1;
 %! tbl = db.sqlread("TestTable", "RowFilter", filter, "DataReturnFormat", "structure");
 %! assert([numel(fieldnames(tbl)), size(tbl,1)], [2 2]);
-%! if exist("rowfilter")
-%!  filter = rowfilter("Id") > 1;
+%! if exist("rowfilter", "class")
+%!  filter = rowfilter("Id").Id > 1;
 %!  tbl = db.sqlread("TestTable", "RowFilter", filter, "DataReturnFormat", "structure");
 %!  assert([numel(fieldnames(tbl)), size(tbl,1)], [2 2]);
 %! endif
 %! if exist("table")
 %!  tbl = db.sqlread("TestTable");
-%!  assert(istable(tbl))
+%!  assert(istable(tbl));
 %! endif
 %! tbl = db.sqlread("TestTable", "DataReturnFormat", "cellarray");
 %! assert(iscell(tbl));
@@ -1418,7 +1418,7 @@ endclassdef
 %! assert([numel(fieldnames(tbl)), size(tbl,1)], [2 3]);
 %! tbl = db.fetch("SELECT * FROM TestTable", "MaxRows", 1, "DataReturnFormat", "structure");
 %! assert([numel(fieldnames(tbl)), size(tbl,1)], [2 1]);
-%! filter = mysqldb.rowfilter("Id") > '1';
+%! filter = mysqldb.rowfilter("Id").Id > '1';
 %! tbl = db.fetch("SELECT * FROM TestTable", "RowFilter", filter, "DataReturnFormat", "structure");
 %! assert([numel(fieldnames(tbl)), size(tbl,1)], [2 2]);
 
