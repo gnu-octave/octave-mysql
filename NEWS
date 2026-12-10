@@ -1,3 +1,12 @@
+Summary of important user-visible changes for mysql 0.0.2:
+-------------------------------------------------------------------
+
+ * Use datatypes for table and rowfilter support
+
+ * Octave 12 compatability updates
+
+ * Minor doc updates
+
 Summary of important user-visible changes for mysql 0.0.1:
 -------------------------------------------------------------------
 
