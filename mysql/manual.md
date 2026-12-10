@@ -3,7 +3,7 @@ layout: "default"
 permalink: "/manual/"
 title: "Mysql Toolkit - Manual"
 pkg_name: "mysql"
-version: "0.0.1"
+version: "0.0.2"
 description: "Basic Octave implementation of MySQL toolkit"
 navigation:
 - id: "overview"
@@ -27,6 +27,7 @@ navigation:
   name: "&nbsp;&nbsp; Function Reference"
   url: "/manual/#Function-Reference-1"
 ---
+{% raw %}
 <div class="top-level-extent" id="Top">
 <h1 class="top" id="Introduction">Introduction</h1>
 <p>The Octave MySQL toolkit is a set of MySQL routines for GNU Octave
@@ -51,10 +52,10 @@ intended to mimic the interface of the MATLAB Native MySQL functionality.
   <ul class="toc-numbered-mark">
     <li><a id="toc-MYSQL-connection" href="#MYSQL-connection">3.1 MYSQL connection</a>
     <ul class="toc-numbered-mark">
-      <li><a id="toc-close" href="#close">3.1.1 close</a></li>
-      <li><a id="toc-isopen" href="#isopen">3.1.2 isopen</a></li>
-      <li><a id="toc-sqlfind" href="#sqlfind">3.1.3 sqlfind</a></li>
-      <li><a id="toc-mysql" href="#mysql">3.1.4 mysql</a></li>
+      <li><a id="toc-mysql" href="#mysql">3.1.1 mysql</a></li>
+      <li><a id="toc-close" href="#close">3.1.2 close</a></li>
+      <li><a id="toc-isopen" href="#isopen">3.1.3 isopen</a></li>
+      <li><a id="toc-sqlfind" href="#sqlfind">3.1.4 sqlfind</a></li>
     </ul></li>
     <li><a id="toc-Importing-Data" href="#Importing-Data">3.2 Importing Data</a>
     <ul class="toc-numbered-mark">
@@ -103,7 +104,7 @@ to successfully install the toolkit.
 the octave-mysql website using the following command within <abbr class="acronym">GNU</abbr> Octave:
 </p>
 <div class="example">
-<pre class="example-preformatted">pkg install https://github.com/gnu-octave/octave-mysql/releases/download/v0.0.1/octave-mysql-0.0.1.tar.gz
+<pre class="example-preformatted">pkg install https://github.com/gnu-octave/octave-mysql/releases/download/v0.0.2/octave-mysql-0.0.2.tar.gz
 </pre></div>
 <p>On Octave 7.2 and later, the package can be installed using the following command within
 <abbr class="acronym">GNU</abbr> Octave:
@@ -121,7 +122,7 @@ the octave-mysql website using the following command within <abbr class="acronym
 <abbr class="acronym">GNU</abbr> Octave, the package can be installed using the following command within <abbr class="acronym">GNU</abbr> Octave:
 </p>
 <div class="example">
-<pre class="example-preformatted">pkg install octave-mysql-0.0.1.tar.gz
+<pre class="example-preformatted">pkg install octave-mysql-0.0.2.tar.gz
 </pre></div>
 </div>
 <div class="section-level-extent" id="Loading">
@@ -196,88 +197,15 @@ close(conn)
 <div class="section-level-extent" id="MYSQL-connection">
 <h3 class="section" id="MYSQL-connection-1">3.1 MYSQL connection</h3>
 <a class="index-entry-id" id="index-MYSQL-connection"></a>
-<div class="subsection-level-extent" id="close">
-<h4 class="subsection">3.1.1 close</h4>
-<a class="index-entry-id" id="index-close"></a>
-<dl class="first-deftypefn def-block">
-<dt class="deftypefn def-line" id="index-close-1"><span><strong class="def-name">close</strong> <code class="def-code-arguments">(<var class="var">conn</var>)</code></span></dt>
-<dd><p>close mysql connection
-</p></dd></dl>
-</div>
-<div class="subsection-level-extent" id="isopen">
-<h4 class="subsection">3.1.2 isopen</h4>
-<a class="index-entry-id" id="index-isopen"></a>
-<dl class="first-deftypefn def-block">
-<dt class="deftypefn def-line" id="index-isopen-1"><span><code class="def-type"><var class="var">T</var> =</code> <strong class="def-name">isopen</strong> <code class="def-code-arguments">(<var class="var">conn</var>)</code></span></dt>
-<dd><p>Return true if mysql connection is open
-</p></dd></dl>
-</div>
-<div class="subsection-level-extent" id="sqlfind">
-<h4 class="subsection">3.1.3 sqlfind</h4>
-<a class="index-entry-id" id="index-sqlfind"></a>
-<dl class="first-deftypefn def-block">
-<dt class="deftypefn def-line" id="index-sqlfind-1"><span><code class="def-type"><var class="var">data</var> =</code> <strong class="def-name">sqlfind</strong> <code class="def-code-arguments">(<var class="var">conn</var>, <var class="var">pattern</var>)</code></span></dt>
-<dt class="deftypefnx def-cmd-deftypefn def-line" id="index-sqlfind-2"><span><code class="def-type"><var class="var">data</var> =</code> <strong class="def-name">sqlfind</strong> <code class="def-code-arguments">(<var class="var">conn</var>, <var class="var">pattern</var>, <var class="var">propertyname</var>, <var class="var">propertyvalue</var> &hellip;)</code></span></dt>
-<dd><p>Find information about table types in a database.
-</p>
-<h4 class="subsubheading" id="Inputs">Inputs</h4>
-<dl class="table">
-<dt><var class="var">conn</var></dt>
-<dd><p>currently open database connection.
-</p></dd>
-<dt><var class="var">pattern</var></dt>
-<dd><p>Name or pattern to match table in database. Use &rdquo; to match all tables.
-</p></dd>
-<dt><var class="var">propertyname</var>, <var class="var">propertyvalue</var></dt>
-<dd><p>property name/value pairs where known properties are:
-  </p><dl class="table">
-<dt>Catalog</dt>
-<dd><p>catalog value to match
-  </p></dd>
-<dt>Schema</dt>
-<dd><p>schema value to match
-  </p></dd>
-</dl>
-</dd>
-</dl>
-<h4 class="subsubheading" id="Outputs">Outputs</h4>
-<dl class="table">
-<dt><var class="var">data</var></dt>
-<dd><p>a table containing the query result. Table columns are
- &rsquo;Catalog&rsquo;, &rsquo;Schema&rsquo;, &rsquo;Table&rsquo;, &rsquo;Columns&rsquo;, &rsquo;Type&rsquo;.
-</p></dd>
-</dl>
-<h4 class="subsubheading" id="Examples">Examples</h4>
-<p>Show all tables in the database.
-</p><div class="example">
-<pre class="example-preformatted"><code class="code">
- # create sql connection to an existing database
- db =  mysql(&quot;MySQLNative&quot;, &quot;root&quot;, &quot;matlab&quot;);
- # list all tables
- data = sqlfind(db, '');
- </code>
-</pre></div>
-<p>Show information about TestTable
-</p><div class="example">
-<pre class="example-preformatted"><code class="code">
- # create sql connection
- db =  mysql(&quot;MySQLNative&quot;, &quot;root&quot;, &quot;matlab&quot;);
- # list matching tables
- data = sqlfind(db, 'TestTable');
- </code>
-</pre></div>
-<p><strong class="strong">See also:</strong> mysql, sqlread.
-</p></dd></dl>
-</div>
 <div class="subsection-level-extent" id="mysql">
-<h4 class="subsection">3.1.4 mysql</h4>
+<h4 class="subsection">3.1.1 mysql</h4>
 <a class="index-entry-id" id="index-mysql"></a>
 <dl class="first-deftypefn def-block">
 <dt class="deftypefn def-line" id="index-mysql-1"><span><code class="def-type"><var class="var">conn</var> =</code> <strong class="def-name">mysql</strong> <code class="def-code-arguments">(<var class="var">dbname</var>, <var class="var">username</var>, <var class="var">password</var>)</code></span></dt>
 <dt class="deftypefnx def-cmd-deftypefn def-line" id="index-mysql-2"><span><code class="def-type"><var class="var">conn</var> =</code> <strong class="def-name">mysql</strong> <code class="def-code-arguments">(<var class="var">username</var>, <var class="var">password</var>, <var class="var">propertyname</var>, <var class="var">propertyvalue</var> &hellip;)</code></span></dt>
 <dd><p>Create a MySQL database connection
 </p>
-<h4 class="subsubheading" id="Inputs-1">Inputs</h4>
+<h4 class="subsubheading" id="Inputs">Inputs</h4>
 <dl class="table">
 <dt><code class="code"><var class="var">dbname</var></code></dt>
 <dd><p>Database name
@@ -307,13 +235,13 @@ close(conn)
 <dd><p>Numeric timeout value (default 0)
 </p></dd>
 </dl>
-<h4 class="subsubheading" id="Outputs-1">Outputs</h4>
+<h4 class="subsubheading" id="Outputs">Outputs</h4>
 <dl class="table">
 <dt><code class="code"><var class="var">conn</var></code></dt>
 <dd><p>A connection object for the connected database
 </p></dd>
 </dl>
-<h4 class="subsubheading" id="Examples-1">Examples</h4>
+<h4 class="subsubheading" id="Examples">Examples</h4>
 <p>Open a connection to a MySQL Database &quot;MySQLNative&quot;, using username/password root/matlab
 </p><div class="example">
 <pre class="example-preformatted"><code class="code">
@@ -327,6 +255,79 @@ close(conn)
  </code>
 </pre></div>
 <p><strong class="strong">See also:</strong> mysqldb.connection.
+</p></dd></dl>
+</div>
+<div class="subsection-level-extent" id="close">
+<h4 class="subsection">3.1.2 close</h4>
+<a class="index-entry-id" id="index-close"></a>
+<dl class="first-deftypefn def-block">
+<dt class="deftypefn def-line" id="index-close-1"><span><strong class="def-name">close</strong> <code class="def-code-arguments">(<var class="var">conn</var>)</code></span></dt>
+<dd><p>close mysql connection
+</p></dd></dl>
+</div>
+<div class="subsection-level-extent" id="isopen">
+<h4 class="subsection">3.1.3 isopen</h4>
+<a class="index-entry-id" id="index-isopen"></a>
+<dl class="first-deftypefn def-block">
+<dt class="deftypefn def-line" id="index-isopen-1"><span><code class="def-type"><var class="var">T</var> =</code> <strong class="def-name">isopen</strong> <code class="def-code-arguments">(<var class="var">conn</var>)</code></span></dt>
+<dd><p>Return true if mysql connection is open
+</p></dd></dl>
+</div>
+<div class="subsection-level-extent" id="sqlfind">
+<h4 class="subsection">3.1.4 sqlfind</h4>
+<a class="index-entry-id" id="index-sqlfind"></a>
+<dl class="first-deftypefn def-block">
+<dt class="deftypefn def-line" id="index-sqlfind-1"><span><code class="def-type"><var class="var">data</var> =</code> <strong class="def-name">sqlfind</strong> <code class="def-code-arguments">(<var class="var">conn</var>, <var class="var">pattern</var>)</code></span></dt>
+<dt class="deftypefnx def-cmd-deftypefn def-line" id="index-sqlfind-2"><span><code class="def-type"><var class="var">data</var> =</code> <strong class="def-name">sqlfind</strong> <code class="def-code-arguments">(<var class="var">conn</var>, <var class="var">pattern</var>, <var class="var">propertyname</var>, <var class="var">propertyvalue</var> &hellip;)</code></span></dt>
+<dd><p>Find information about table types in a database.
+</p>
+<h4 class="subsubheading" id="Inputs-1">Inputs</h4>
+<dl class="table">
+<dt><var class="var">conn</var></dt>
+<dd><p>currently open database connection.
+</p></dd>
+<dt><var class="var">pattern</var></dt>
+<dd><p>Name or pattern to match table in database. Use &rdquo; to match all tables.
+</p></dd>
+<dt><var class="var">propertyname</var>, <var class="var">propertyvalue</var></dt>
+<dd><p>property name/value pairs where known properties are:
+  </p><dl class="table">
+<dt>Catalog</dt>
+<dd><p>catalog value to match
+  </p></dd>
+<dt>Schema</dt>
+<dd><p>schema value to match
+  </p></dd>
+</dl>
+</dd>
+</dl>
+<h4 class="subsubheading" id="Outputs-1">Outputs</h4>
+<dl class="table">
+<dt><var class="var">data</var></dt>
+<dd><p>a table containing the query result. Table columns are
+ &rsquo;Catalog&rsquo;, &rsquo;Schema&rsquo;, &rsquo;Table&rsquo;, &rsquo;Columns&rsquo;, &rsquo;Type&rsquo;.
+</p></dd>
+</dl>
+<h4 class="subsubheading" id="Examples-1">Examples</h4>
+<p>Show all tables in the database.
+</p><div class="example">
+<pre class="example-preformatted"><code class="code">
+ # create sql connection to an existing database
+ db =  mysql(&quot;MySQLNative&quot;, &quot;root&quot;, &quot;matlab&quot;);
+ # list all tables
+ data = sqlfind(db, '');
+ </code>
+</pre></div>
+<p>Show information about TestTable
+</p><div class="example">
+<pre class="example-preformatted"><code class="code">
+ # create sql connection
+ db =  mysql(&quot;MySQLNative&quot;, &quot;root&quot;, &quot;matlab&quot;);
+ # list matching tables
+ data = sqlfind(db, 'TestTable');
+ </code>
+</pre></div>
+<p><strong class="strong">See also:</strong> mysql, sqlread.
 </p></dd></dl>
 <hr>
 </div>
@@ -633,42 +634,8 @@ close(conn)
 <div class="subsection-level-extent" id="rowfilter">
 <h4 class="subsection">3.5.1 rowfilter</h4>
 <a class="index-entry-id" id="index-rowfilter"></a>
-<dl class="first-deftypefn def-block">
-<dt class="deftypefn def-line" id="index-rowfilter_0028C_0029"><span><code class="def-type"><var class="var">rowfilt</var> =</code> <strong class="def-name">rowfilter(<var class="var">C</var>)</strong></span></dt>
-<dt class="deftypefnx def-cmd-deftypefn def-line" id="index-rowfilter_0028T_0029"><span><code class="def-type"><var class="var">rowfilt</var> =</code> <strong class="def-name">rowfilter(<var class="var">T</var>)</strong></span></dt>
-<dd><p>Create an unconstrained rowfilter object with columns names.
+<p>rowfilter is now part of datatypes
 </p>
-<h4 class="subsubheading" id="Inputs-9">Inputs</h4>
-<dl class="table">
-<dt><var class="var">C</var></dt>
-<dd><p>A column name, cell array of column names.
-</p></dd>
-<dt><var class="var">T</var></dt>
-<dd><p>A table to use for column names.
-</p></dd>
-</dl>
-<h4 class="subsubheading" id="Outputs-9">Outputs</h4>
-<dl class="table">
-<dt><var class="var">rowfilt</var></dt>
-<dd><p>a rowfilter object
-</p></dd>
-</dl>
-<h4 class="subsubheading" id="Object-Properties">Object Properties</h4>
-<p>Object properties are the names of the columns on creation of the filter.
-</p>
-<p>Constraints can be set on a specific field of the filter by setting a
- comparison value for the variable.
-</p>
-<h4 class="subsubheading" id="Examples-6">Examples</h4>
-<div class="example">
-<pre class="example-preformatted"><code class="code">
- # create a rowfilter with 2 columns
- rf = rowfilter({'Column1', 'Column2'});
- # add a constraint for Column1 &gt; 10
- rfc = rf.Column1 &gt; 10
- </code>
-</pre></div>
-</dd></dl>
 <hr>
 </div>
 </div>
@@ -1336,7 +1303,7 @@ first, please read <a class="url" href="http://www.gnu.org/philosophy/why-not-lg
 <h2 class="unnumbered" id="Index-1">Index</h2>
  
 <div class="printindex cp-printindex">
-<table class="cp-letters-header-printindex"><tr><th>Jump to: &nbsp; </th><td><a class="summary-letter-printindex" href="#Index_cp_letter-B"><b>B</b></a>
+<table class="index-letters-header-printindex cp-letters-header-printindex"><tr><th>Jump to: &nbsp; </th><td><a class="summary-letter-printindex" href="#Index_cp_letter-B"><b>B</b></a>
  &nbsp; 
 <a class="summary-letter-printindex" href="#Index_cp_letter-C"><b>C</b></a>
  &nbsp; 
@@ -1361,63 +1328,62 @@ first, please read <a class="url" href="http://www.gnu.org/philosophy/why-not-lg
 <a class="summary-letter-printindex" href="#Index_cp_letter-W"><b>W</b></a>
  &nbsp; 
 </td></tr></table>
-<table class="cp-entries-printindex">
-<tr><td></td><th class="entries-header-printindex">Index Entry</th><th class="sections-header-printindex">Section</th></tr>
-<tr><td colspan="3"><hr></td></tr>
-<tr><th id="Index_cp_letter-B">B</th></tr>
-<tr><td></td><td class="printindex-index-entry"><a href="#index-Basic-Usage-Overview">Basic Usage Overview</a></td><td class="printindex-index-section"><a href="#Basic-Usage-Overview">Basic Usage Overview</a></td></tr>
-<tr><td colspan="3"><hr></td></tr>
-<tr><th id="Index_cp_letter-C">C</th></tr>
-<tr><td></td><td class="printindex-index-entry"><a href="#index-close">close</a></td><td class="printindex-index-section"><a href="#MYSQL-connection">MYSQL connection</a></td></tr>
-<tr><td></td><td class="printindex-index-entry"><a href="#index-Close-the-database">Close the database</a></td><td class="printindex-index-section"><a href="#Basic-Usage-Overview">Basic Usage Overview</a></td></tr>
-<tr><td></td><td class="printindex-index-entry"><a href="#index-commit">commit</a></td><td class="printindex-index-section"><a href="#Database-Operations">Database Operations</a></td></tr>
-<tr><td></td><td class="printindex-index-entry"><a href="#index-copyright">copyright</a></td><td class="printindex-index-section"><a href="#Copying">Copying</a></td></tr>
-<tr><td colspan="3"><hr></td></tr>
-<tr><th id="Index_cp_letter-D">D</th></tr>
-<tr><td></td><td class="printindex-index-entry"><a href="#index-Database-Connection">Database Connection</a></td><td class="printindex-index-section"><a href="#Basic-Usage-Overview">Basic Usage Overview</a></td></tr>
-<tr><td></td><td class="printindex-index-entry"><a href="#index-Database-Operations">Database Operations</a></td><td class="printindex-index-section"><a href="#Database-Operations">Database Operations</a></td></tr>
-<tr><td colspan="3"><hr></td></tr>
-<tr><th id="Index_cp_letter-E">E</th></tr>
-<tr><td></td><td class="printindex-index-entry"><a href="#index-execute">execute</a></td><td class="printindex-index-section"><a href="#Database-Operations">Database Operations</a></td></tr>
-<tr><td></td><td class="printindex-index-entry"><a href="#index-Exporting-Data">Exporting Data</a></td><td class="printindex-index-section"><a href="#Exporting-Data">Exporting Data</a></td></tr>
-<tr><td colspan="3"><hr></td></tr>
-<tr><th id="Index_cp_letter-F">F</th></tr>
-<tr><td></td><td class="printindex-index-entry"><a href="#index-fetch">fetch</a></td><td class="printindex-index-section"><a href="#Importing-Data">Importing Data</a></td></tr>
-<tr><td></td><td class="printindex-index-entry"><a href="#index-Function-Reference">Function Reference</a></td><td class="printindex-index-section"><a href="#Function-Reference">Function Reference</a></td></tr>
-<tr><td colspan="3"><hr></td></tr>
-<tr><th id="Index_cp_letter-I">I</th></tr>
-<tr><td></td><td class="printindex-index-entry"><a href="#index-Importing-Data">Importing Data</a></td><td class="printindex-index-section"><a href="#Importing-Data">Importing Data</a></td></tr>
-<tr><td></td><td class="printindex-index-entry"><a href="#index-Installing-and-loading">Installing and loading</a></td><td class="printindex-index-section"><a href="#Installing-and-loading">Installing and loading</a></td></tr>
-<tr><td></td><td class="printindex-index-entry"><a href="#index-isopen">isopen</a></td><td class="printindex-index-section"><a href="#MYSQL-connection">MYSQL connection</a></td></tr>
-<tr><td colspan="3"><hr></td></tr>
-<tr><th id="Index_cp_letter-L">L</th></tr>
-<tr><td></td><td class="printindex-index-entry"><a href="#index-Loading">Loading</a></td><td class="printindex-index-section"><a href="#Installing-and-loading">Installing and loading</a></td></tr>
-<tr><td colspan="3"><hr></td></tr>
-<tr><th id="Index_cp_letter-M">M</th></tr>
-<tr><td></td><td class="printindex-index-entry"><a href="#index-mysql">mysql</a></td><td class="printindex-index-section"><a href="#MYSQL-connection">MYSQL connection</a></td></tr>
-<tr><td></td><td class="printindex-index-entry"><a href="#index-MYSQL-connection">MYSQL connection</a></td><td class="printindex-index-section"><a href="#MYSQL-connection">MYSQL connection</a></td></tr>
-<tr><td colspan="3"><hr></td></tr>
-<tr><th id="Index_cp_letter-O">O</th></tr>
-<tr><td></td><td class="printindex-index-entry"><a href="#index-Offline-install">Offline install</a></td><td class="printindex-index-section"><a href="#Installing-and-loading">Installing and loading</a></td></tr>
-<tr><td></td><td class="printindex-index-entry"><a href="#index-Online-install">Online install</a></td><td class="printindex-index-section"><a href="#Installing-and-loading">Installing and loading</a></td></tr>
-<tr><td colspan="3"><hr></td></tr>
-<tr><th id="Index_cp_letter-R">R</th></tr>
-<tr><td></td><td class="printindex-index-entry"><a href="#index-Read-a-table">Read a table</a></td><td class="printindex-index-section"><a href="#Basic-Usage-Overview">Basic Usage Overview</a></td></tr>
-<tr><td></td><td class="printindex-index-entry"><a href="#index-rollback">rollback</a></td><td class="printindex-index-section"><a href="#Database-Operations">Database Operations</a></td></tr>
-<tr><td></td><td class="printindex-index-entry"><a href="#index-rowfilter">rowfilter</a></td><td class="printindex-index-section"><a href="#Support-Functions">Support Functions</a></td></tr>
-<tr><td colspan="3"><hr></td></tr>
-<tr><th id="Index_cp_letter-S">S</th></tr>
-<tr><td></td><td class="printindex-index-entry"><a href="#index-sqlfind">sqlfind</a></td><td class="printindex-index-section"><a href="#MYSQL-connection">MYSQL connection</a></td></tr>
-<tr><td></td><td class="printindex-index-entry"><a href="#index-sqlread">sqlread</a></td><td class="printindex-index-section"><a href="#Importing-Data">Importing Data</a></td></tr>
-<tr><td></td><td class="printindex-index-entry"><a href="#index-sqlupdate">sqlupdate</a></td><td class="printindex-index-section"><a href="#Database-Operations">Database Operations</a></td></tr>
-<tr><td></td><td class="printindex-index-entry"><a href="#index-sqlwrite">sqlwrite</a></td><td class="printindex-index-section"><a href="#Exporting-Data">Exporting Data</a></td></tr>
-<tr><td></td><td class="printindex-index-entry"><a href="#index-Support-Functions">Support Functions</a></td><td class="printindex-index-section"><a href="#Support-Functions">Support Functions</a></td></tr>
-<tr><td colspan="3"><hr></td></tr>
-<tr><th id="Index_cp_letter-W">W</th></tr>
-<tr><td></td><td class="printindex-index-entry"><a href="#index-warranty">warranty</a></td><td class="printindex-index-section"><a href="#Copying">Copying</a></td></tr>
-<tr><td colspan="3"><hr></td></tr>
+<table class="index-entries-printindex cp-entries-printindex">
+<tr><td colspan="2"><hr></td></tr>
+<tr><th class="index-letter-header-printindex cp-letter-header-printindex" colspan="2" id="Index_cp_letter-B">B</th></tr>
+<tr><td class="printindex-index-entry"><a href="#index-Basic-Usage-Overview">Basic Usage Overview</a></td><td class="printindex-index-section"><a href="#Basic-Usage-Overview">Basic Usage Overview</a></td></tr>
+<tr><td colspan="2"><hr></td></tr>
+<tr><th class="index-letter-header-printindex cp-letter-header-printindex" colspan="2" id="Index_cp_letter-C">C</th></tr>
+<tr><td class="printindex-index-entry"><a href="#index-close">close</a></td><td class="printindex-index-section"><a href="#MYSQL-connection">MYSQL connection</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="#index-Close-the-database">Close the database</a></td><td class="printindex-index-section"><a href="#Basic-Usage-Overview">Basic Usage Overview</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="#index-commit">commit</a></td><td class="printindex-index-section"><a href="#Database-Operations">Database Operations</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="#index-copyright">copyright</a></td><td class="printindex-index-section"><a href="#Copying">Copying</a></td></tr>
+<tr><td colspan="2"><hr></td></tr>
+<tr><th class="index-letter-header-printindex cp-letter-header-printindex" colspan="2" id="Index_cp_letter-D">D</th></tr>
+<tr><td class="printindex-index-entry"><a href="#index-Database-Connection">Database Connection</a></td><td class="printindex-index-section"><a href="#Basic-Usage-Overview">Basic Usage Overview</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="#index-Database-Operations">Database Operations</a></td><td class="printindex-index-section"><a href="#Database-Operations">Database Operations</a></td></tr>
+<tr><td colspan="2"><hr></td></tr>
+<tr><th class="index-letter-header-printindex cp-letter-header-printindex" colspan="2" id="Index_cp_letter-E">E</th></tr>
+<tr><td class="printindex-index-entry"><a href="#index-execute">execute</a></td><td class="printindex-index-section"><a href="#Database-Operations">Database Operations</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="#index-Exporting-Data">Exporting Data</a></td><td class="printindex-index-section"><a href="#Exporting-Data">Exporting Data</a></td></tr>
+<tr><td colspan="2"><hr></td></tr>
+<tr><th class="index-letter-header-printindex cp-letter-header-printindex" colspan="2" id="Index_cp_letter-F">F</th></tr>
+<tr><td class="printindex-index-entry"><a href="#index-fetch">fetch</a></td><td class="printindex-index-section"><a href="#Importing-Data">Importing Data</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="#index-Function-Reference">Function Reference</a></td><td class="printindex-index-section"><a href="#Function-Reference">Function Reference</a></td></tr>
+<tr><td colspan="2"><hr></td></tr>
+<tr><th class="index-letter-header-printindex cp-letter-header-printindex" colspan="2" id="Index_cp_letter-I">I</th></tr>
+<tr><td class="printindex-index-entry"><a href="#index-Importing-Data">Importing Data</a></td><td class="printindex-index-section"><a href="#Importing-Data">Importing Data</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="#index-Installing-and-loading">Installing and loading</a></td><td class="printindex-index-section"><a href="#Installing-and-loading">Installing and loading</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="#index-isopen">isopen</a></td><td class="printindex-index-section"><a href="#MYSQL-connection">MYSQL connection</a></td></tr>
+<tr><td colspan="2"><hr></td></tr>
+<tr><th class="index-letter-header-printindex cp-letter-header-printindex" colspan="2" id="Index_cp_letter-L">L</th></tr>
+<tr><td class="printindex-index-entry"><a href="#index-Loading">Loading</a></td><td class="printindex-index-section"><a href="#Installing-and-loading">Installing and loading</a></td></tr>
+<tr><td colspan="2"><hr></td></tr>
+<tr><th class="index-letter-header-printindex cp-letter-header-printindex" colspan="2" id="Index_cp_letter-M">M</th></tr>
+<tr><td class="printindex-index-entry"><a href="#index-mysql">mysql</a></td><td class="printindex-index-section"><a href="#MYSQL-connection">MYSQL connection</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="#index-MYSQL-connection">MYSQL connection</a></td><td class="printindex-index-section"><a href="#MYSQL-connection">MYSQL connection</a></td></tr>
+<tr><td colspan="2"><hr></td></tr>
+<tr><th class="index-letter-header-printindex cp-letter-header-printindex" colspan="2" id="Index_cp_letter-O">O</th></tr>
+<tr><td class="printindex-index-entry"><a href="#index-Offline-install">Offline install</a></td><td class="printindex-index-section"><a href="#Installing-and-loading">Installing and loading</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="#index-Online-install">Online install</a></td><td class="printindex-index-section"><a href="#Installing-and-loading">Installing and loading</a></td></tr>
+<tr><td colspan="2"><hr></td></tr>
+<tr><th class="index-letter-header-printindex cp-letter-header-printindex" colspan="2" id="Index_cp_letter-R">R</th></tr>
+<tr><td class="printindex-index-entry"><a href="#index-Read-a-table">Read a table</a></td><td class="printindex-index-section"><a href="#Basic-Usage-Overview">Basic Usage Overview</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="#index-rollback">rollback</a></td><td class="printindex-index-section"><a href="#Database-Operations">Database Operations</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="#index-rowfilter">rowfilter</a></td><td class="printindex-index-section"><a href="#Support-Functions">Support Functions</a></td></tr>
+<tr><td colspan="2"><hr></td></tr>
+<tr><th class="index-letter-header-printindex cp-letter-header-printindex" colspan="2" id="Index_cp_letter-S">S</th></tr>
+<tr><td class="printindex-index-entry"><a href="#index-sqlfind">sqlfind</a></td><td class="printindex-index-section"><a href="#MYSQL-connection">MYSQL connection</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="#index-sqlread">sqlread</a></td><td class="printindex-index-section"><a href="#Importing-Data">Importing Data</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="#index-sqlupdate">sqlupdate</a></td><td class="printindex-index-section"><a href="#Database-Operations">Database Operations</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="#index-sqlwrite">sqlwrite</a></td><td class="printindex-index-section"><a href="#Exporting-Data">Exporting Data</a></td></tr>
+<tr><td class="printindex-index-entry"><a href="#index-Support-Functions">Support Functions</a></td><td class="printindex-index-section"><a href="#Support-Functions">Support Functions</a></td></tr>
+<tr><td colspan="2"><hr></td></tr>
+<tr><th class="index-letter-header-printindex cp-letter-header-printindex" colspan="2" id="Index_cp_letter-W">W</th></tr>
+<tr><td class="printindex-index-entry"><a href="#index-warranty">warranty</a></td><td class="printindex-index-section"><a href="#Copying">Copying</a></td></tr>
+<tr><td colspan="2"><hr></td></tr>
 </table>
-<table class="cp-letters-footer-printindex"><tr><th>Jump to: &nbsp; </th><td><a class="summary-letter-printindex" href="#Index_cp_letter-B"><b>B</b></a>
+<table class="index-letters-footer-printindex cp-letters-footer-printindex"><tr><th>Jump to: &nbsp; </th><td><a class="summary-letter-printindex" href="#Index_cp_letter-B"><b>B</b></a>
  &nbsp; 
 <a class="summary-letter-printindex" href="#Index_cp_letter-C"><b>C</b></a>
  &nbsp; 
@@ -1446,3 +1412,4 @@ first, please read <a class="url" href="http://www.gnu.org/philosophy/why-not-lg
  
 </div>
 </div>
+{% endraw %}

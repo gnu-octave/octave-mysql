@@ -2,7 +2,7 @@
 layout: "default"
 permalink: "/functions/5_mysql/"
 pkg_name: "mysql"
-pkg_version: "0.0.1"
+pkg_version: "0.0.2"
 pkg_description: "Basic Octave implementation of MySQL toolkit"
 title: "Mysql Toolkit - mysql"
 category: "Support Functions"
@@ -41,7 +41,7 @@ navigation:
   name: "Manual"
   url: "/manual"
 ---
-<dl class="first-deftypefn def-block">
+{% raw %}<dl class="first-deftypefn def-block">
 <dt class="deftypefn def-line" id="index-mysql"><span><code class="def-type"><var class="var">conn</var> =</code> <strong class="def-name">mysql</strong> <code class="def-code-arguments">(<var class="var">dbname</var>, <var class="var">username</var>, <var class="var">password</var>)</code></span></dt>
 <dt class="deftypefnx def-cmd-deftypefn def-line" id="index-mysql-1"><span><code class="def-type"><var class="var">conn</var> =</code> <strong class="def-name">mysql</strong> <code class="def-code-arguments">(<var class="var">username</var>, <var class="var">password</var>, <var class="var">propertyname</var>, <var class="var">propertyvalue</var> &hellip;)</code></span></dt>
 <dd><p>Create a MySQL database connection
@@ -102,4 +102,4 @@ navigation:
 
 
 <p><strong class="strong">See also:</strong> mysqldb.connection.
- </p></dd></dl>
+ </p></dd></dl>{% endraw %}
