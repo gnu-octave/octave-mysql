@@ -136,7 +136,7 @@ pkg load mysql
 The toolkit must be loaded on each @acronym{GNU} Octave session.
 
 During load of the toolkit, if a table class/function is not available,
-the toolkit will also load the tablicious or datatypes toolkit (if available)
+the toolkit will also load the datatypes toolkit (if available)
 to provide table support.
 
 @c -------------------------------------------------------------------------
